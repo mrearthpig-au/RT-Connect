@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RT Connect: maps on the BMW R1300RT screen</title>
+<meta name="description" content="Download RT Connect and RT Connect Lite, with installation instructions and what's changed.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#start">RT Connect</a>
+  <nav>
+    <a href="#download">Download</a>
+    <a href="#versions">Which one?</a>
+    <a href="#install">Install</a>
+    <a href="#changes">What's changed</a>
+    <a href="#help">Help</a>
+  </nav>
+</header>
+
+<main id="start">
+
+<section class="hero">
+  <h1>Your map on the BMW R1300RT screen</h1>
+  <p class="lead">Free Android apps that put navigation on the motorcycle's 10.25&Prime; screen, using your phone.</p>
+  <img src="images/sport.png" alt="The Sport screen on the motorcycle display: speed, revs, lean angle and the next turn, with example data">
+  <p class="note"><strong>A hobby project, still experimental.</strong> Not made or approved by BMW, Google or Waze. Set everything up while parked. <a href="#safety">Read this before riding.</a></p>
+</section>
+
+<section id="download">
+  <h2>Download</h2>
+  <div class="cards">
+    <article class="card" data-app="rtc">
+      <h3>RT Connect</h3>
+      <p>Your own Waze or Google Maps on the bike, through Android Auto.</p>
+      <div class="latest" aria-live="polite">Looking for the newest version&hellip;</div>
+      <p class="small"><a href="#install-rtc">How to install it</a></p>
+    </article>
+    <article class="card" data-app="lite">
+      <h3>RT Connect Lite</h3>
+      <p>Its own South Australian map and directions. No Android Auto.</p>
+      <div class="latest" aria-live="polite">Looking for the newest version&hellip;</div>
+      <p class="small"><a href="#install-lite">How to install it</a></p>
+    </article>
+  </div>
+  <p class="small">For Android 12 or newer. There is no iPhone version here. Open this page on your phone to install directly.</p>
+</section>
+
+<section id="versions">
+  <h2>Why are there two?</h2>
+  <p><strong>RT Connect</strong> came first. It shows the Waze or Google Maps you already use, by running Android Auto on your phone and sending its picture to the bike. You get live traffic, music, calls and messages. The price is setup: Android Auto needs a developer setting, one part of it has to be switched on again after every phone restart, and the phone works hard and gets warm.</p>
+  <p><strong>RT Connect Lite</strong> was started to find out whether we can do without Android Auto. It draws its own map, stored on the phone, so there is much less to set up. It is newer, does much less and only covers South Australia. Whether it keeps the phone cooler is not proven yet.</p>
+  <div class="table">
+    <table>
+      <thead><tr><th scope="col"></th><th scope="col">RT Connect</th><th scope="col">Lite</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Map</th><td>Waze or Google Maps</td><td>Its own, from OpenStreetMap</td></tr>
+        <tr><th scope="row">Where it works</th><td>Wherever Waze and Google Maps do</td><td>South Australia</td></tr>
+        <tr><th scope="row">Android Auto needed</th><td>Yes, for the map</td><td>No</td></tr>
+        <tr><th scope="row">Live traffic</th><td>Yes</td><td>No</td></tr>
+        <tr><th scope="row">Music and messages</th><td>Yes</td><td>No</td></tr>
+        <tr><th scope="row">Calls from the wheel</th><td>Yes</td><td>Yes, new</td></tr>
+        <tr><th scope="row">Map without a mobile signal</th><td>Depends on the map app</td><td>Yes, stored on the phone</td></tr>
+        <tr><th scope="row">Speed limit on the bike's sign</th><td>South Australia</td><td>South Australia</td></tr>
+        <tr><th scope="row">Follow a GPX file</th><td>No</td><td>Yes</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>You can have both installed. Only one app can talk to the bike at a time, so stop one before starting the other.</p>
+  <div class="shots">
+    <figure><img src="images/lite.png" alt="RT Connect Lite on the motorcycle display: a 3D map of Adelaide with the next turn and the current road" loading="lazy"><figcaption>RT Connect Lite, drawn with a practice route</figcaption></figure>
+    <figure><img src="images/parked.png" alt="A night ride animation showing a touring motorcycle under the moon" loading="lazy"><figcaption>One of RT Connect's parked animations</figcaption></figure>
+  </div>
+</section>
+
+<section id="install">
+  <h2>Install</h2>
+
+  <h3>Before either app</h3>
+  <ol>
+    <li>Pair your phone with the motorcycle over Bluetooth, the usual way.</li>
+    <li>Download the app from <a href="#download">the Download section</a> and open the file.</li>
+    <li>Android asks whether your browser may install apps. Allow it. Android may also warn that the app is not from the Play Store: only continue if you downloaded it from this page.</li>
+    <li>On a Samsung phone, <em>Auto Blocker</em> can stop the install. You can turn it off under Settings, Security and privacy, install the app, then turn it back on.</li>
+    <li>Close BMW's app and any other app that connects to the bike.</li>
+  </ol>
+
+  <h3 id="install-rtc">RT Connect</h3>
+  <ol>
+    <li>Open RT Connect. It walks you through setup: allow <em>Nearby devices</em> and location, then choose your motorcycle.</li>
+    <li><strong>Turn on Android Auto's developer mode</strong> (once). This is inside Android Auto's settings, not the phone's Developer options. Scroll to the bottom, tap <em>Version</em>, keep tapping the version number about 10 times, then tap OK.</li>
+    <li><strong>Start the head unit server.</strong> In Android Auto's settings, tap the three dots at the top right, then <em>Start head unit server</em>. <span class="flag">Do this again after every phone restart.</span></li>
+    <li>Turn the ignition on, go back to RT Connect and tap <em>Start</em>.</li>
+    <li>On the bike, choose <em>Navigation</em>.</li>
+    <li>Lock the phone before you ride. It runs cooler.</li>
+  </ol>
+  <p>Stuck? In the app, tap <em>Need help?</em> It finds the reason one step at a time.</p>
+
+  <h3 id="install-lite">RT Connect Lite</h3>
+  <ol>
+    <li>Open Lite and allow location. Allow phone, call logs and contacts too if you want calls and caller names on the bike.</li>
+    <li>Turn the ignition on, tap <em>Connect to the bike</em>, and allow <em>Nearby devices</em>.</li>
+    <li>On the bike, choose <em>Navigation</em>.</li>
+    <li>While parked, search under <em>Where to?</em> and tap <em>Start directions</em>. <em>Practice ride</em> lets you try it without moving.</li>
+  </ol>
+  <p><strong>On the bike's wheel:</strong> turn to zoom, push right for the usual view, push left to hear the next turn again. When the phone rings, push left to answer or right to decline. Hold left to end a call.</p>
+
+  <h3>Updating</h3>
+  <p>Download the newer file and install it over the old one. Don't uninstall first, so your settings are kept.</p>
+</section>
+
+<section id="changes">
+  <h2>What's changed</h2>
+  <div class="filter" role="group" aria-label="Show changes for">
+    <button type="button" data-filter="all" aria-pressed="true">Both</button>
+    <button type="button" data-filter="rtc" aria-pressed="false">RT Connect</button>
+    <button type="button" data-filter="lite" aria-pressed="false">Lite</button>
+  </div>
+  <div id="history" aria-live="polite">Loading&hellip;</div>
+</section>
+
+<section id="help">
+  <h2>Help and problems</h2>
+
+  <h3>Known problems</h3>
+  <h4>RT Connect</h4>
+  <ul>
+    <li>The phone gets warm. The app slows the map as it heats up and stops it when it is very hot. Keep the phone out of the sun and locked.</li>
+    <li>Recording video on the same phone while the app runs has caused overheating and shutdowns.</li>
+    <li>The head unit server has to be started again after every phone restart.</li>
+    <li>Android Auto's music card can stay beside the full map.</li>
+    <li><em>Petrol nearby</em> needs the phone unlocked, and its list can't always be chosen from the wheel.</li>
+    <li>Some riders get Google Maps but not Waze, and one reports no Waze speed camera warnings.</li>
+  </ul>
+  <h4>RT Connect Lite</h4>
+  <ul>
+    <li>It is an early version with little time on real motorcycles.</li>
+    <li>No traffic, camera warnings, messages or music.</li>
+    <li>Directions and speed limits can be wrong or out of date.</li>
+  </ul>
+
+  <h3>Report a problem</h3>
+  <p><a class="issue" data-title="Problem: " href="#help">Open a report</a> (needs a free GitHub account). Please say which app and version, which phone, and what you saw.</p>
+  <ul>
+    <li>RT Connect: Session history, in All settings under Diagnostics &amp; Help, can share what happened.</li>
+    <li>Lite: Settings, <em>Share the log</em>.</li>
+  </ul>
+  <p class="note">Reports are public. Read anything you attach, and leave out addresses and names.</p>
+</section>
+
+<section id="safety">
+  <h2>Before you ride</h2>
+  <ul>
+    <li>These apps are experimental and have had no formal safety approval. You use them at your own risk.</li>
+    <li>Set your destination and change settings only while parked.</li>
+    <li>Speed limits, directions and bike readings can be wrong or missing. Trust the road signs and the motorcycle's own instruments.</li>
+    <li>Follow your local laws about using phones and navigation while riding.</li>
+  </ul>
+  <p class="small">BMW and R1300RT are trademarks of BMW. Android, Android Auto and Google Maps are trademarks of Google. Waze is a trademark of Waze Mobile. This project is not connected with any of them.</p>
+</section>
+
+</main>
+
+<footer class="small"><a href="#start">Back to top</a> &middot; <a href="licence.html">Source code and licence</a></footer>
+
+<script src="app.js"></script>
+</body>
+</html>

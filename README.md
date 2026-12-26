@@ -1,1 +1,10 @@
-# RT-Connect
+# RT Connect
+
+Android apps that put navigation on the BMW R1300RT screen. Experimental, and not connected with BMW, Google or Waze.
+
+- **Website, with installation instructions:** see the link at the top right of this page.
+- **Downloads and what's changed:** [Releases](../../releases)
+- **Problems and source code requests:** [Issues](../../issues)
+
+RT Connect and RT Connect Lite are licensed under the GNU Affero General Public License, version 3.
+The "Source code" files that GitHub adds to each release hold this website only, not the apps.
