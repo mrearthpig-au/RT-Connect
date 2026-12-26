@@ -99,7 +99,33 @@ function notes(markdown) {
   return box;
 }
 
-function downloadCard(card, release) {
+// Which releases are new to this visitor. The list stays in their own browser: nothing is sent or counted.
+// A first visit highlights nothing. The highlight stays while the tab is open, so a reload does not lose it.
+function newSinceLastVisit(releases) {
+  try {
+    const before = sessionStorage.getItem("before") ?? localStorage.getItem("seen");
+    localStorage.setItem("seen", JSON.stringify(releases.map(r => r.tag_name)));
+    if (before === null) return new Set();
+    sessionStorage.setItem("before", before);
+    const known = new Set(JSON.parse(before));
+    return new Set(releases.map(r => r.tag_name).filter(tag => !known.has(tag)));
+  } catch (error) {
+    return new Set(); // the browser does not allow storage, so there is nothing to compare with
+  }
+}
+
+const badge = () => make("span", "New", "new");
+
+function announce(releases, fresh) {
+  const box = document.getElementById("news");
+  box.textContent = "";
+  box.hidden = !fresh.size;
+  if (!fresh.size) return;
+  const names = releases.filter(r => fresh.has(r.tag_name)).map(r => r.name || r.tag_name);
+  box.append(badge(), " Since your last visit: " + names.join(", ") + ". ", link("See what's changed", "#changes"));
+}
+
+function downloadCard(card, release, fresh) {
   const box = card.querySelector(".latest");
   box.textContent = "";
   if (!release) {
@@ -107,7 +133,9 @@ function downloadCard(card, release) {
     return;
   }
   const version = (release.name || release.tag_name) + " · " + date(release) + (release.prerelease ? " · test version" : "");
-  box.append(make("div", version, "version"));
+  const heading = make("div", version, "version");
+  if (fresh.has(release.tag_name)) heading.prepend(badge(), " ");
+  box.append(heading);
   const assets = release.assets || [];
   const apk = assets.find(a => a.name.toLowerCase().endsWith(".apk"));
   if (apk) {
@@ -122,7 +150,7 @@ function downloadCard(card, release) {
   box.append(licence);
 }
 
-function history(releases) {
+function history(releases, fresh) {
   const box = document.getElementById("history");
   box.textContent = "";
   if (!releases.length) { box.textContent = "Nothing has been published yet."; return; }
@@ -131,10 +159,11 @@ function history(releases) {
     const app = appOf(release);
     const entry = make("details", "", "release");
     entry.dataset.app = app;
-    entry.open = !seen[app];
+    entry.open = !seen[app] || fresh.has(release.tag_name);
     seen[app] = true;
     const title = make("summary", release.name || release.tag_name);
     title.append(make("span", date(release)));
+    if (fresh.has(release.tag_name)) title.append(" ", badge());
     entry.append(title, notes(release.body));
     box.append(entry);
   }
@@ -142,12 +171,14 @@ function history(releases) {
 
 function show(all) {
   const releases = all.filter(r => !r.draft && appOf(r)).sort(newestFirst);
+  const fresh = newSinceLastVisit(releases);
+  announce(releases, fresh);
   for (const card of document.querySelectorAll(".card[data-app]")) {
-    downloadCard(card, releases.find(r => appOf(r) === card.dataset.app));
+    downloadCard(card, releases.find(r => appOf(r) === card.dataset.app), fresh);
   }
   // Version numbers only compare within one app, so the history keeps each app's releases together.
   const order = Object.keys(APPS);
-  history([...releases].sort((a, b) => order.indexOf(appOf(a)) - order.indexOf(appOf(b)) || newestFirst(a, b)));
+  history([...releases].sort((a, b) => order.indexOf(appOf(a)) - order.indexOf(appOf(b)) || newestFirst(a, b)), fresh);
 }
 
 function unavailable() {
