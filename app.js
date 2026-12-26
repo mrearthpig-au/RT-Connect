@@ -1,13 +1,13 @@
 // The download buttons and "What's changed" come from this repository's GitHub releases.
 // Publishing a release updates the website. Nothing here needs editing.
 //
-// A release belongs to an app by the start of its tag:  rtc-333  or  lite-0.3
+// A release belongs to an app by the start of its tag:  rtc-333,  lite-0.3  or  tdu-2027
 "use strict";
 
 // Only needed if the site moves off github.io (for example to your own domain): "yourname/rt-connect"
 const REPO = "";
 
-const APPS = { rtc: "RT Connect", lite: "RT Connect Lite" };
+const APPS = { rtc: "RT Connect", lite: "RT Connect Lite", tdu: "Lite TDU" };
 
 // Shown only when the page is opened on your own computer, before it is published.
 const PREVIEW = [

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RT Connect: maps on the BMW R1300RT screen</title>
-<meta name="description" content="Download RT Connect and RT Connect Lite, with installation instructions and what's changed.">
+<meta name="description" content="Download RT Connect, RT Connect Lite and Lite TDU, with installation instructions and what's changed.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -44,6 +44,12 @@
       <div class="latest" aria-live="polite">Looking for the newest version&hellip;</div>
       <p class="small"><a href="#install-lite">How to install it</a></p>
     </article>
+    <article class="card" data-app="tdu">
+      <h3>Lite TDU 2027</h3>
+      <p>Temporary. Lite with the six courses of the 2027 Tour Down Under built in. Unofficial, and not connected with the race or its organisers.</p>
+      <div class="latest" aria-live="polite">Looking for the newest version&hellip;</div>
+      <p class="small"><a href="#install-tdu">How to install it</a></p>
+    </article>
   </div>
   <p class="small">For Android 12 or newer. There is no iPhone version here. Open this page on your phone to install directly.</p>
 </section>
@@ -68,7 +74,8 @@
       </tbody>
     </table>
   </div>
-  <p>You can have both installed. Only one app can talk to the bike at a time, so stop one before starting the other.</p>
+  <p>There is also <strong>Lite TDU</strong>, a temporary copy of Lite for riding the Tour Down Under courses. It will be removed after the race.</p>
+  <p>You can have them all installed. Only one app can talk to the bike at a time, so stop one before starting another.</p>
   <div class="shots">
     <figure><img src="images/lite.png" alt="RT Connect Lite on the motorcycle display: a 3D map of Adelaide with the next turn and the current road" loading="lazy"><figcaption>RT Connect Lite, drawn with a practice route</figcaption></figure>
     <figure><img src="images/parked.png" alt="A night ride animation showing a touring motorcycle under the moon" loading="lazy"><figcaption>One of RT Connect's parked animations</figcaption></figure>
@@ -78,7 +85,7 @@
 <section id="install">
   <h2>Install</h2>
 
-  <h3>Before either app</h3>
+  <h3>Before any of the apps</h3>
   <ol>
     <li>Pair your phone with the motorcycle over Bluetooth, the usual way.</li>
     <li>Download the app from <a href="#download">the Download section</a> and open the file.</li>
@@ -105,7 +112,17 @@
     <li>On the bike, choose <em>Navigation</em>.</li>
     <li>While parked, search under <em>Where to?</em> and tap <em>Start directions</em>. <em>Practice ride</em> lets you try it without moving.</li>
   </ol>
+  <p><strong>Your own routes:</strong> tap <em>Open a GPX file</em>, or share a <code>.gpx</code> file to Lite. Check on the phone that it follows the roads you meant.</p>
+  <p>If you switch the ignition off, Lite waits up to an hour for the bike to come back. <em>Disconnect</em> stops the waiting.</p>
   <p><strong>On the bike's wheel:</strong> turn to zoom, push right for the usual view, push left to hear the next turn again. When the phone rings, push left to answer or right to decline. Hold left to end a call.</p>
+
+  <h3 id="install-tdu">Lite TDU 2027</h3>
+  <ol>
+    <li>Install it and set it up like Lite. It is a separate app, so it sits beside Lite.</li>
+    <li>While parked, pick a day under <em>Tour Down Under 2027</em> and look over the course.</li>
+    <li>Connect to the bike. If you start away from the course, it guides you to a place to join it.</li>
+  </ol>
+  <p class="note">The app does not know about road closures. Roads on a course close around race times: check the closures, and obey police and marshals. Courses can change before the race.</p>
 
   <h3>Updating</h3>
   <p>Download the newer file and install it over the old one. Don't uninstall first, so your settings are kept.</p>
@@ -114,9 +131,10 @@
 <section id="changes">
   <h2>What's changed</h2>
   <div class="filter" role="group" aria-label="Show changes for">
-    <button type="button" data-filter="all" aria-pressed="true">Both</button>
+    <button type="button" data-filter="all" aria-pressed="true">All</button>
     <button type="button" data-filter="rtc" aria-pressed="false">RT Connect</button>
     <button type="button" data-filter="lite" aria-pressed="false">Lite</button>
+    <button type="button" data-filter="tdu" aria-pressed="false">Lite TDU</button>
   </div>
   <div id="history" aria-live="polite">Loading&hellip;</div>
 </section>
@@ -127,11 +145,11 @@
   <h3>Known problems</h3>
   <h4>RT Connect</h4>
   <ul>
-    <li>The phone gets warm. The app slows the map as it heats up and stops it when it is very hot. Keep the phone out of the sun and locked.</li>
+    <li>The phone gets warm. The app slows the map when the phone is hot, rests it when hotter and stops as a last resort. Build 333 changed this and it is not yet proven. Keep the phone out of the sun.</li>
     <li>Recording video on the same phone while the app runs has caused overheating and shutdowns.</li>
     <li>The head unit server has to be started again after every phone restart.</li>
-    <li>Android Auto's music card can stay beside the full map.</li>
-    <li><em>Petrol nearby</em> needs the phone unlocked, and its list can't always be chosen from the wheel.</li>
+    <li>Android Auto's music card can stay beside the full map. Build 333 tries to close it, not yet proven.</li>
+    <li><em>Petrol nearby</em> works differently in build 333 and is not yet proven, especially with the phone locked.</li>
     <li>Some riders get Google Maps but not Waze, and one reports no Waze speed camera warnings.</li>
   </ul>
   <h4>RT Connect Lite</h4>
@@ -139,6 +157,12 @@
     <li>It is an early version with little time on real motorcycles.</li>
     <li>No traffic, camera warnings, messages or music.</li>
     <li>Directions and speed limits can be wrong or out of date.</li>
+    <li>GPX files from real planning apps have had little or no testing.</li>
+  </ul>
+  <h4>Lite TDU</h4>
+  <ul>
+    <li>Not yet tried on a phone or motorcycle.</li>
+    <li>It does not know about road closures or later course changes.</li>
   </ul>
 
   <h3>Report a problem</h3>
