@@ -145,7 +145,9 @@ function show(all) {
   for (const card of document.querySelectorAll(".card[data-app]")) {
     downloadCard(card, releases.find(r => appOf(r) === card.dataset.app));
   }
-  history(releases);
+  // Version numbers only compare within one app, so the history keeps each app's releases together.
+  const order = Object.keys(APPS);
+  history([...releases].sort((a, b) => order.indexOf(appOf(a)) - order.indexOf(appOf(b)) || newestFirst(a, b)));
 }
 
 function unavailable() {
