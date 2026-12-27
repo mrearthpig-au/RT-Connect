@@ -61,7 +61,7 @@
   <p>There are two apps, plus a third for a few weeks only.</p>
   <p><strong>RT Connect</strong> came first. It shows the Waze or Google Maps you already use, by running Android Auto on your phone and sending its picture to the bike. You get live traffic, music, calls and messages. The price is setup: Android Auto needs a developer setting, one part of it has to be switched on again after every phone restart, and the phone works hard and gets warm.</p>
   <p><strong>RT Connect Lite</strong> was started to find out whether we can do without Android Auto. It draws its own map, stored on the phone, so there is much less to set up. It is newer, does much less and only covers South Australia. Whether it keeps the phone cooler is not proven yet.</p>
-  <p><strong>Lite TDU</strong> is a temporary copy of Lite for riding the courses of the 2027 Tour Down Under, with all six built in. It only follows those six: there is no destination search and no GPX files. From version 0.4.0 the riders of a group can also see each other on the map. It installs beside Lite and will be removed after the race. It is unofficial, and the download needs a password.</p>
+  <p><strong>Lite TDU</strong> is a temporary copy of Lite for riding the courses of the 2027 Tour Down Under, with all six built in. It only follows those six: there is no destination search and no GPX files. The riders of a group can also see each other on the map, each signing in with their own code. It installs beside Lite and will be removed after the race. It is unofficial, and the download needs a password.</p>
   <div class="table">
     <table>
       <thead><tr><th scope="col"></th><th scope="col">RT Connect</th><th scope="col">Lite</th><th scope="col">Lite TDU</th></tr></thead>
@@ -131,12 +131,14 @@
   <ol>
     <li>Type the password in <a href="#download">its download box</a>, then install it as above. It is a separate app, so it sits beside Lite.</li>
     <li>Allow location <em>all the time</em> and turn battery saving off for it when the app asks.</li>
-    <li>Tap <em>Group 1</em> (men's race) or <em>Group 2</em> (women's race), then enter your name and the group code your organiser gives you. The group code is not the download password.</li>
+    <li>Tap <em>Sign in with my code</em> and enter your own rider code from your organiser. It then works on that phone only, and it is not the download password. Before changing phones, tap <em>Move to a new phone</em> on the old one.</li>
+    <li>Tap <em>Group 1</em> (men's race) or <em>Group 2</em> (women's race) to share your position and see your group.</li>
     <li>While parked, tap <em>Tour Down Under 2027 stages</em>, pick a day and look over the course. A practice ride does not send your position.</li>
     <li>Connect to the bike. If you start away from the course, it guides you to a place to join it.</li>
     <li>To finish, tap <em>Exit</em>. It disconnects, stops sharing and closes the app, keeping today's stage and place. <em>Home</em> leaves your ride running.</li>
   </ol>
-  <p><strong>Sharing your position:</strong> riders in your group see where you are. It is sent, scrambled with your group code, to an online database run by Google (Firebase). Anyone who has the group code can see the group. It uses mobile data and battery.</p>
+  <p><strong>Sharing your position:</strong> while you are sharing, your name, job and position are sent, scrambled, to an online database run by Google (Firebase). Only people signed in with a code from your organiser can see them. Guests, static points and the Traffic Commander are hidden until they choose to be shown. It uses mobile data and battery.</p>
+  <p><strong>Not riding?</strong> A guest or Traffic Commander code opens the same app with a map-only screen, and no motorcycle is needed. iPhones use a smaller separate app: ask your organiser.</p>
   <p class="note">The app does not know about road closures. Roads on a course close around race times: check the closures, and obey police and marshals. Courses can change before the race.</p>
 
   <h3>Updating</h3>
@@ -176,7 +178,8 @@
   </ul>
   <h4>Lite TDU</h4>
   <ul>
-    <li>Version 0.4.1 has not been tried on a phone or motorcycle.</li>
+    <li>Version 0.6.0 has not been tried on a phone or motorcycle.</li>
+    <li>Versions 0.4.1 and older can no longer share their position. Install the newest one.</li>
     <li>Group sharing has not been tried with riders on the road, and its effect on battery, data and heat is unknown.</li>
     <li>Do not rely on it to know where another rider is.</li>
     <li>It does not know about road closures or later course changes.</li>
