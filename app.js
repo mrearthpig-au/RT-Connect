@@ -140,18 +140,31 @@ async function unlock(password, locked) {
   return crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes.slice(20, 32) }, key, bytes.slice(32));
 }
 
+async function lockedFile(base) {
+  try {
+    const answer = await fetch("tdu/" + base + ".json", { cache: "no-store" });
+    if (!answer.ok) return null;
+    return Object.assign(await answer.json(), { base });
+  } catch (error) {
+    return null;
+  }
+}
+
+function megabytes(size) {
+  const mb = size / 1048576;
+  return (mb < 1 ? mb.toFixed(1) : Math.round(mb)) + " MB";
+}
+
+// One password box, with a button for the Android app and, when it is there, one for the iPhone app.
 async function lockedDownload(box) {
   const holder = make("div");
   box.append(holder);
-  let file;
-  try {
-    const answer = await fetch("tdu/lite-tdu.json", { cache: "no-store" });
-    if (!answer.ok) throw new Error(answer.status);
-    file = await answer.json();
-  } catch (error) {
+  const android = await lockedFile("lite-tdu");
+  if (!android) {
     holder.append(make("p", "The download is not ready yet.", "small"));
     return;
   }
+  const iphone = await lockedFile("tdu-riders");
   const form = make("form", "", "unlock");
   const input = make("input");
   input.type = "password";
@@ -159,21 +172,33 @@ async function lockedDownload(box) {
   input.autocomplete = "off";
   const label = make("label", "Password, from the organiser of your group", "small");
   label.append(input);
-  const button = make("button", "Download " + file.version + " (" + Math.round(file.size / 1048576) + " MB)", "button");
+  form.append(label);
+  const files = new Map();
+  const add = (file, words) => {
+    const button = make("button", words + " (" + megabytes(file.size) + ")", "button");
+    files.set(button, file);
+    form.append(button);
+  };
+  add(android, iphone ? "Android " + android.version : "Download " + android.version);
+  if (iphone) add(iphone, "iPhone " + iphone.version);
   const status = make("p", "", "small");
   status.setAttribute("role", "status");
-  form.append(label, button, status);
-  holder.append(form, make("p", "File check (SHA-256): " + file.sha256, "small"));
+  form.append(status);
+  holder.append(form);
+  if (iphone) holder.append(make("p", "The iPhone file is loaded from a Windows computer: see How to install it.", "small"));
+  for (const file of files.values()) holder.append(make("p", "File check (SHA-256), " + file.name + ": " + file.sha256, "small"));
 
   form.addEventListener("submit", async event => {
     event.preventDefault();
-    button.disabled = true;
+    const file = files.get(event.submitter) || android;
+    for (const button of files.keys()) button.disabled = true;
     status.textContent = "Unlocking. This can take a few seconds.";
     try {
-      const answer = await fetch("tdu/lite-tdu.bin", { cache: "no-cache" });
+      const answer = await fetch("tdu/" + file.base + ".bin", { cache: "no-cache" });
       if (!answer.ok) throw new TypeError(answer.status);
       const app = await unlock(input.value, await answer.arrayBuffer());
-      const save = link("Save the app", URL.createObjectURL(new Blob([app], { type: "application/vnd.android.package-archive" })));
+      const type = file.base === "lite-tdu" ? "application/vnd.android.package-archive" : "application/octet-stream";
+      const save = link("Save the app", URL.createObjectURL(new Blob([app], { type })));
       save.download = file.name;
       status.textContent = "Unlocked. If the download did not start: ";
       status.append(save);
@@ -182,7 +207,7 @@ async function lockedDownload(box) {
       // A wrong password fails as an OperationError; anything else is the file not arriving.
       status.textContent = error.name === "OperationError" ? "That password is not right." : "The download failed. Check your connection and try again.";
     }
-    button.disabled = false;
+    for (const button of files.keys()) button.disabled = false;
   });
 }
 
