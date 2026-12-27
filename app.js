@@ -12,7 +12,8 @@ const APPS = { rtc: "RT Connect", lite: "RT Connect Lite", tdu: "Lite TDU" };
 // Shown only when the page is opened on your own computer, before it is published.
 const PREVIEW = [
   { tag_name: "rtc-332", name: "RT Connect build 332", published_at: "2026-12-26T00:00:00Z", body: "Preview. The real notes come from the GitHub release.\n\n- New phone screens\n- Four new parked animations", assets: [] },
-  { tag_name: "lite-0.2", name: "RT Connect Lite 0.2", published_at: "2026-12-26T00:00:00Z", body: "Preview. The real notes come from the GitHub release.\n\n- 3D map\n- Calls from the wheel", assets: [] }
+  { tag_name: "lite-0.2", name: "RT Connect Lite 0.2", published_at: "2026-12-26T00:00:00Z", body: "Preview. The real notes come from the GitHub release.\n\n- 3D map\n- Calls from the wheel", assets: [] },
+  { tag_name: "tdu-2027.3", name: "Lite TDU 2027, version 0.4.1 (unofficial)", published_at: "2026-12-27T00:00:00Z", body: "Preview. The real notes come from the GitHub release.", assets: [] }
 ];
 
 function repository() {
@@ -125,6 +126,66 @@ function announce(releases, fresh) {
   box.append(badge(), " Since your last visit: " + names.join(", ") + ". ", link("See what's changed", "#changes"));
 }
 
+// Lite TDU is not attached to its GitHub releases. The site holds a copy locked with a password, made by
+// lock_tdu.js, and the visitor's own browser unlocks it. The password is never sent anywhere.
+const ITERATIONS = 600000; // the same number is in lock_tdu.js
+
+async function unlock(password, locked) {
+  const bytes = new Uint8Array(locked);
+  if (new TextDecoder().decode(bytes.slice(0, 4)) !== "TDU1") throw new TypeError("not a locked app");
+  const typed = new TextEncoder().encode(password.trim().normalize("NFC"));
+  const base = await crypto.subtle.importKey("raw", typed, "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: bytes.slice(4, 20), iterations: ITERATIONS },
+    base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+  return crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes.slice(20, 32) }, key, bytes.slice(32));
+}
+
+async function lockedDownload(box) {
+  const holder = make("div");
+  box.append(holder);
+  let file;
+  try {
+    const answer = await fetch("tdu/lite-tdu.json", { cache: "no-store" });
+    if (!answer.ok) throw new Error(answer.status);
+    file = await answer.json();
+  } catch (error) {
+    holder.append(make("p", "The download is not ready yet.", "small"));
+    return;
+  }
+  const form = make("form", "", "unlock");
+  const input = make("input");
+  input.type = "password";
+  input.required = true;
+  input.autocomplete = "off";
+  const label = make("label", "Password, from the organiser of your group", "small");
+  label.append(input);
+  const button = make("button", "Download " + file.version + " (" + Math.round(file.size / 1048576) + " MB)", "button");
+  const status = make("p", "", "small");
+  status.setAttribute("role", "status");
+  form.append(label, button, status);
+  holder.append(form, make("p", "File check (SHA-256): " + file.sha256, "small"));
+
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    button.disabled = true;
+    status.textContent = "Unlocking. This can take a few seconds.";
+    try {
+      const answer = await fetch("tdu/lite-tdu.bin", { cache: "no-cache" });
+      if (!answer.ok) throw new TypeError(answer.status);
+      const app = await unlock(input.value, await answer.arrayBuffer());
+      const save = link("Save the app", URL.createObjectURL(new Blob([app], { type: "application/vnd.android.package-archive" })));
+      save.download = file.name;
+      status.textContent = "Unlocked. If the download did not start: ";
+      status.append(save);
+      save.click();
+    } catch (error) {
+      // A wrong password fails as an OperationError; anything else is the file not arriving.
+      status.textContent = error.name === "OperationError" ? "That password is not right." : "The download failed. Check your connection and try again.";
+    }
+    button.disabled = false;
+  });
+}
+
 function downloadCard(card, release, fresh) {
   const box = card.querySelector(".latest");
   box.textContent = "";
@@ -136,6 +197,11 @@ function downloadCard(card, release, fresh) {
   const heading = make("div", version, "version");
   if (fresh.has(release.tag_name)) heading.prepend(badge(), " ");
   box.append(heading);
+  if (card.dataset.app === "tdu") {
+    lockedDownload(box);
+    licenceLine(box, "licence.html");
+    return;
+  }
   const assets = release.assets || [];
   const apk = assets.find(a => a.name.toLowerCase().endsWith(".apk"));
   if (apk) {
@@ -145,8 +211,12 @@ function downloadCard(card, release, fresh) {
     box.append(make("span", repo ? "File not added yet" : "Download appears once published", "button off"));
   }
   const source = assets.find(a => a.name.toLowerCase().endsWith("-source.zip"));
+  licenceLine(box, source ? source.browser_download_url : "licence.html");
+}
+
+function licenceLine(box, sourceAddress) {
   const licence = make("p", "", "small quiet");
-  licence.append(link("AGPL 3", "licence.html"), " · ", link("source", source ? source.browser_download_url : "licence.html"));
+  licence.append(link("AGPL 3", "licence.html"), " · ", link("source", sourceAddress));
   box.append(licence);
 }
 
@@ -184,7 +254,8 @@ function show(all) {
 function unavailable() {
   for (const box of document.querySelectorAll(".latest")) {
     box.textContent = "";
-    box.append(link("See all downloads on GitHub", releasesPage, "button"));
+    if (box.closest(".card").dataset.app === "tdu") lockedDownload(box);
+    else box.append(link("See all downloads on GitHub", releasesPage, "button"));
   }
   const history = document.getElementById("history");
   history.textContent = "";
