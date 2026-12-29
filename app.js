@@ -170,7 +170,7 @@ async function lockedDownload(box) {
   input.type = "password";
   input.required = true;
   input.autocomplete = "off";
-  const label = make("label", "Password, from the organiser of your group", "small");
+  const label = make("label", "Download password, sent with your invitation", "small");
   label.append(input);
   form.append(label);
   const files = new Map();
@@ -185,7 +185,11 @@ async function lockedDownload(box) {
   status.setAttribute("role", "status");
   form.append(status);
   holder.append(form);
-  if (iphone) holder.append(make("p", "The iPhone file is loaded from a Windows computer: see How to install it.", "small"));
+  if (iphone) {
+    const help = make("p", "The iPhone file is loaded from a computer, not downloaded on the iPhone. ", "small");
+    help.append(link("iPhone steps", "#install-iphone"));
+    holder.append(help);
+  }
   for (const file of files.values()) holder.append(make("p", "File check (SHA-256), " + file.name + ": " + file.sha256, "small"));
 
   form.addEventListener("submit", async event => {

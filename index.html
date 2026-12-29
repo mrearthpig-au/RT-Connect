@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RT Connect: maps on the BMW R1300RT screen</title>
-<meta name="description" content="Download RT Connect, RT Connect Lite and Lite TDU, with installation instructions and what's changed.">
+<meta name="description" content="Download RT Connect, RT Connect Lite and Lite TDU for Android, and Lite TDU for iPhone, with installation instructions and what's changed.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,6 +15,7 @@
     <a href="#download">Download</a>
     <a href="#versions">Which one?</a>
     <a href="#install">Install</a>
+    <a href="#install-iphone">iPhone</a>
     <a href="#changes">What's changed</a>
     <a href="#help">Help</a>
   </nav>
@@ -24,7 +25,7 @@
 
 <section class="hero">
   <h1>Your map on the BMW R1300RT screen</h1>
-  <p class="lead">Free Android apps that put navigation on the motorcycle's 10.25&Prime; screen, using your phone.</p>
+  <p class="lead">Free apps that put navigation on the motorcycle's 10.25&Prime; screen, using your phone. They are for Android; Lite TDU also has a smaller iPhone app. It does not use the motorcycle's screen.</p>
   <img src="images/sport.png" alt="The Sport screen on the motorcycle display: speed, revs, lean angle and the next turn, with example data">
   <p class="note"><strong>A hobby project, still experimental.</strong> Not made or approved by BMW, Google or Waze. Set everything up while parked. <a href="#safety">Read this before riding.</a></p>
 </section>
@@ -47,13 +48,13 @@
     </article>
     <article class="card" data-app="tdu">
       <h3>Lite TDU 2027</h3>
-      <p>Temporary. Lite with the six courses of the 2027 Tour Down Under, and position sharing for your riding group. Needs a password. Unofficial, and not connected with the race or its organisers.</p>
+      <p>Temporary. Lite with the six courses of the 2027 Tour Down Under, and position sharing for your riding group. For Android, with a smaller iPhone app. Needs a password. Unofficial, and not connected with the race or its organisers.</p>
       <img class="badge" src="images/tdu-badge.svg" width="320" height="110" alt="Cyclist on a hill. TDU 2027, unofficial">
       <div class="latest" aria-live="polite">Looking for the newest version&hellip;</div>
-      <p class="small"><a href="#install-tdu">How to install it</a></p>
+      <p class="small">How to install it: <a href="#install-tdu">Android</a> &middot; <a href="#install-iphone">iPhone</a></p>
     </article>
   </div>
-  <p class="small">For Android 12 or newer. There is no iPhone version here. Open this page on your phone to install directly.</p>
+  <p class="small"><strong>Android:</strong> version 12 or newer. Open this page on the phone itself to install. <strong>iPhone:</strong> Lite TDU only, iOS 15 or newer, <a href="#install-iphone">loaded from a computer</a>. RT Connect and RT Connect Lite have no iPhone version.</p>
 </section>
 
 <section id="versions">
@@ -61,7 +62,7 @@
   <p>There are two apps, plus a third for a few weeks only.</p>
   <p><strong>RT Connect</strong> came first. It shows the Waze or Google Maps you already use, by running Android Auto on your phone and sending its picture to the bike. You get live traffic, music, calls and messages. The price is setup: Android Auto needs a developer setting, one part of it has to be switched on again after every phone restart, and the phone works hard and gets warm.</p>
   <p><strong>RT Connect Lite</strong> was started to find out whether we can do without Android Auto. It draws its own map, stored on the phone, so there is much less to set up. It is newer, does much less and only covers South Australia. Whether it keeps the phone cooler is not proven yet.</p>
-  <p><strong>Lite TDU</strong> is a temporary copy of Lite for riding the courses of the 2027 Tour Down Under, with all six built in. It only follows those six: there is no destination search and no GPX files. The riders of a group can also see each other on the map, each signing in with their own code. It installs beside Lite and will be removed after the race. It is unofficial, and the download needs a password.</p>
+  <p><strong>Lite TDU</strong> is a temporary copy of Lite for riding the courses of the 2027 Tour Down Under, with all six built in. It is built around those six routes: there are no GPX files, and no general destination search. The riders of a group can also see each other on the map, each signing in with their own code. On Android it installs beside Lite. It will be removed after the race. It is unofficial, and the download needs a password.</p>
   <div class="table">
     <table>
       <thead><tr><th scope="col"></th><th scope="col">RT Connect</th><th scope="col">Lite</th><th scope="col">Lite TDU</th></tr></thead>
@@ -78,11 +79,13 @@
         <tr><th scope="row">Tour Down Under courses built in</th><td>No</td><td>No</td><td>Yes, all six</td></tr>
         <tr><th scope="row">See your group on the map</th><td>No</td><td>No</td><td>Yes</td></tr>
         <tr><th scope="row">Password to download</th><td>No</td><td>No</td><td>Yes</td></tr>
+        <tr><th scope="row">iPhone app</th><td>No</td><td>No</td><td>Yes, a smaller one</td></tr>
         <tr><th scope="row">Staying around</th><td>Yes</td><td>Yes</td><td>Until after the race</td></tr>
       </tbody>
     </table>
   </div>
-  <p>You can have them all installed. Only one app can talk to the bike at a time, so stop one before starting another.</p>
+  <p class="small">The table describes the Android apps. The iPhone app has no bike screen and makes no calls from the motorcycle.</p>
+  <p>On Android you can have all three installed. Only one app can talk to the bike at a time, so stop one before starting another.</p>
   <div class="shots">
     <figure><img src="images/lite.png" alt="RT Connect Lite on the motorcycle display: a 3D map of Adelaide with the next turn and the current road" loading="lazy"><figcaption>RT Connect Lite, drawn with a practice route</figcaption></figure>
     <figure><img src="images/parked.png" alt="A night ride animation showing a touring motorcycle under the moon" loading="lazy"><figcaption>One of RT Connect's parked animations</figcaption></figure>
@@ -91,8 +94,9 @@
 
 <section id="install">
   <h2>Install</h2>
+  <p><strong>Which phone?</strong> <a href="#android">Android</a> (all three apps) &middot; <a href="#install-iphone">iPhone</a> (Lite TDU only)</p>
 
-  <h3>Before any of the apps</h3>
+  <h3 id="android">Android: before any of the apps</h3>
   <ol>
     <li>Pair your phone with the motorcycle over Bluetooth, the usual way.</li>
     <li><strong>Samsung phones:</strong> if <em>Auto Blocker</em> is on, turn it off first. Open Settings and search for "Auto Blocker".</li>
@@ -129,7 +133,7 @@
 
   <h3 id="install-tdu">Lite TDU 2027</h3>
   <ol>
-    <li>Type the password in <a href="#download">its download box</a>, then install it as above. It is a separate app, so it sits beside Lite.</li>
+    <li>Type the password in <a href="#download">its download box</a> and choose <em>Android</em>, then install it as above. It is a separate app, so it sits beside Lite.</li>
     <li>Allow location <em>all the time</em> and turn battery saving off for it when the app asks.</li>
     <li>Tap <em>Sign in with my code</em>, then enter your first name, last name and your own rider code. To get a code, contact the Application Manager by email or SMS. It works on that phone only, and it is not the download password. Before changing phones, tap <em>Move to a new phone</em> on the old one.</li>
     <li>Work through the <em>setup checklist</em>. Your position is then shared as soon as you open the app or connect the bike; check the race under <em>Working today</em>.</li>
@@ -142,19 +146,57 @@
   <p class="note">The app does not know about road closures: it follows the published race route, which can change before the race. It does not replace your radio, your briefing or your own eyes.</p>
 
   <h3 id="install-iphone">Lite TDU on an iPhone</h3>
-  <p>A smaller app called <em>TDU Riders</em>: sign in with your code, share your location with the phone locked, see your group on a map, and follow turn-by-turn directions along the race routes. It shows nothing on the motorcycle. It is not in the App Store, so it is loaded from a Windows computer with your own free Apple ID, and it <strong>only opens for 7 days</strong> after each load. It has not yet been tried on a real iPhone.</p>
+  <p>The iPhone app is called <em>TDU Riders</em>. You sign in with your code, share your location with the phone locked, see your group on a map and get turn-by-turn directions along the race routes. It shows nothing on the motorcycle, so there is nothing to pair with the bike.</p>
+  <p class="note">It is not in the App Store. You load it from a computer with a free Apple ID, and it <strong>only opens for 7 days</strong> after each load. It has not yet been tried on a real iPhone.</p>
+
+  <h4>You need</h4>
+  <ul>
+    <li>An iPhone with iOS 15 or newer, and its charging cable.</li>
+    <li>A Windows PC or a Mac.</li>
+    <li>Your own Apple ID. The free kind is enough, and nothing has to be paid.</li>
+    <li>The download password and your own rider code.</li>
+  </ul>
+
+  <h4>1. On the computer: get the app file</h4>
   <ol>
-    <li>On the computer, type the password in <a href="#download">the Lite TDU download box</a> and choose <em>iPhone</em>. It saves <code>TDU-Riders.ipa</code>.</li>
-    <li>Install <em>iTunes</em> and <em>iCloud</em> from Apple's website (remove the Microsoft Store versions first), and <em>Sideloadly</em> from sideloadly.io. Sideloadly is made by others, not by Apple or us, and you type your Apple ID password into it.</li>
-    <li>Plug in the iPhone, unlock it and tap <em>Trust</em>.</li>
-    <li>Drag <code>TDU-Riders.ipa</code> onto Sideloadly, enter your Apple ID and press <em>Start</em>.</li>
-    <li>On the iPhone: <em>Settings &gt; Privacy &amp; Security &gt; Developer Mode</em>, turn it on. Then <em>Settings &gt; General &gt; VPN &amp; Device Management</em>, tap your Apple ID and <em>Trust</em>.</li>
-    <li>Open <em>TDU Riders</em>, sign in with your code and allow location and notifications. Don't swipe it closed while riding.</li>
+    <li>Open this page on the computer, not on the iPhone.</li>
+    <li>In <a href="#download">the Lite TDU download box</a>, type the password and choose <em>iPhone</em>. It saves <code>TDU-Riders.ipa</code>.</li>
   </ol>
-  <p>Try it early in January, then load it again over the top on <strong>18 January</strong>, with the same Apple ID, so it lasts the whole race. Don't delete it in between.</p>
+
+  <h4>2. On the computer: get Sideloadly</h4>
+  <p>Sideloadly is the tool that puts the app on the iPhone. It is made by others, not by Apple or us, and you type your Apple ID password into it. If that bothers you, make a spare Apple ID and use that.</p>
+  <ul>
+    <li><strong>Windows:</strong> remove the Microsoft Store versions of iTunes and iCloud if you have them, install <em>iTunes</em> and <em>iCloud</em> from Apple's website, then install Sideloadly from <a href="https://sideloadly.io">sideloadly.io</a>.</li>
+    <li><strong>Mac:</strong> download Sideloadly from <a href="https://sideloadly.io">sideloadly.io</a> and drag it into Applications. If the Mac won't open it, go to <em>System Settings &gt; Privacy &amp; Security</em> (older Macs: <em>System Preferences &gt; Security &amp; Privacy</em>) and choose <em>Open Anyway</em>.</li>
+  </ul>
+
+  <h4>3. Put it on the iPhone</h4>
+  <ol>
+    <li>Plug the iPhone into the computer, unlock it and tap <em>Trust</em>.</li>
+    <li>Open Sideloadly and check that your iPhone is shown.</li>
+    <li>Drag <code>TDU-Riders.ipa</code> onto Sideloadly, enter your Apple ID and press <em>Start</em>. Enter your password, and the six-digit code if Apple sends one.</li>
+    <li>Wait until Sideloadly says it has finished.</li>
+  </ol>
+
+  <h4>4. On the iPhone: allow it to open</h4>
+  <ol>
+    <li><em>Settings &gt; Privacy &amp; Security &gt; Developer Mode</em>: turn it on. The iPhone restarts; unlock it and confirm. The option only appears after step 3, and iOS 15 doesn't have it.</li>
+    <li><em>Settings &gt; General &gt; VPN &amp; Device Management</em>: tap your Apple ID, then <em>Trust</em>.</li>
+  </ol>
+
+  <h4>5. First opening</h4>
+  <ol>
+    <li>Open <em>TDU Riders</em>. Enter your first name, last name and rider code, then tap <em>Sign in with my code</em>. The code then works on that phone only.</li>
+    <li>On the setup checklist, allow location (with <em>Precise Location</em> on) and notifications, tap <em>Test voice</em>, then tap <em>Continue</em>.</li>
+    <li>While you ride, don't swipe the app closed.</li>
+  </ol>
+
+  <h4>Keeping it going</h4>
+  <p>Try it early in January, then load it again over the top on <strong>18 January</strong>, with the same Apple ID, so it lasts the whole race. To update it, do steps 1 and 3 again. Don't delete the app first. Before you change phones or do delete it, tap <em>Move to a new phone</em>, which frees your code.</p>
 
   <h3>Updating</h3>
-  <p>Download the newer file and install it over the old one. Don't uninstall first, so your settings are kept. On Samsung, Auto Blocker may need turning off again. Installing an older version over a newer one fails: you would have to uninstall first, which loses your settings.</p>
+  <p><strong>Android:</strong> download the newer file and install it over the old one. Don't uninstall first, so your settings are kept. On Samsung, Auto Blocker may need turning off again. Installing an older version over a newer one fails: you would have to uninstall first, which loses your settings.</p>
+  <p><strong>iPhone:</strong> see <a href="#install-iphone">Keeping it going</a>.</p>
 </section>
 
 <section id="changes">
@@ -174,11 +216,15 @@
   <h3>Known problems</h3>
   <h4>RT Connect</h4>
   <ul>
-    <li>The phone gets warm. The app slows the map when the phone is hot, rests it when hotter and stops as a last resort. Build 333 changed this and it is not yet proven. Keep the phone out of the sun.</li>
+    <li>Build 333 has had one parked test and no ride.</li>
+    <li>The phone gets warm. The app's limit on map pictures did not work in that test. The app eases off when the phone is hot and stops as a last resort. Keep the phone out of the sun.</li>
     <li>Recording video on the same phone while the app runs has caused overheating and shutdowns.</li>
     <li>The head unit server has to be started again after every phone restart.</li>
-    <li>Android Auto's music card can stay beside the full map. Build 333 tries to close it, not yet proven.</li>
-    <li><em>Petrol nearby</em> works differently in build 333 and is not yet proven, especially with the phone locked.</li>
+    <li>If the link to the bike drops during a ride, it may not reconnect by itself. Once stopped, start it again or turn the ignition off and on.</li>
+    <li>Opening messages from the bike can show a blank panel.</li>
+    <li>Zooming with the wheel can fail on the full map, mainly with Waze.</li>
+    <li>Android Auto's music card can stay beside the full map.</li>
+    <li><em>Petrol nearby</em> is not yet proven, especially with the phone locked.</li>
     <li>Some riders get Google Maps but not Waze, and one reports no Waze speed camera warnings.</li>
   </ul>
   <h4>RT Connect Lite</h4>
@@ -190,11 +236,15 @@
   </ul>
   <h4>Lite TDU</h4>
   <ul>
-    <li>Version 0.10.1 has not been tried on a moving motorcycle.</li>
     <li>Everyone needs to update: phones on 0.8.0 or older can't see riders on newer versions.</li>
-    <li>Versions 0.4.1 and older can no longer share their position. Install the newest one.</li>
-    <li>Group sharing has not been tried with riders on the road, and its effect on battery, data and heat is unknown.</li>
-    <li>Do not rely on it to know where another rider is.</li>
+    <li>The Android app has had one short road test with five motorcycles. It has not been tried with a race week's number of phones.</li>
+    <li>The iPhone app has not been tried on a real iPhone.</li>
+    <li>Another rider's position can be up to a minute old, so a bike in front can show as behind. Do not rely on the app to know where someone is.</li>
+    <li>A few turns on the race routes are not announced. Look over the route first.</li>
+    <li>If you leave the route, the way back can keep changing and swing the map around.</li>
+    <li>A rest break chosen while you are already moving cancels itself.</li>
+    <li>If the Peloton Supervisor taps <em>Stop sharing location &amp; exit</em>, they have to choose that job again.</li>
+    <li>On the motorcycle, holding the wheel left ends a phone call without asking.</li>
     <li>It does not know about road closures or later course changes.</li>
   </ul>
 
@@ -203,6 +253,7 @@
   <ul>
     <li>RT Connect: Session history, in All settings under Diagnostics &amp; Help, can share what happened.</li>
     <li>Lite: Settings, <em>Share the log</em>.</li>
+    <li>Lite TDU: use <em>Email the log</em> or <em>Share the log</em> in the app and send it to the person who invited you, rather than posting it here.</li>
   </ul>
   <p class="note">Reports are public. Read anything you attach, and leave out addresses and names.</p>
 </section>
@@ -215,7 +266,7 @@
     <li>Speed limits, directions and bike readings can be wrong or missing. Trust the road signs and the motorcycle's own instruments.</li>
     <li>Follow your local laws about using phones and navigation while riding.</li>
   </ul>
-  <p class="small">BMW and R1300RT are trademarks of BMW. Android, Android Auto and Google Maps are trademarks of Google. Waze is a trademark of Waze Mobile. This project is not connected with any of them.</p>
+  <p class="small">BMW and R1300RT are trademarks of BMW. Android, Android Auto and Google Maps are trademarks of Google. Apple and iPhone are trademarks of Apple. Waze is a trademark of Waze Mobile. This project is not connected with any of them.</p>
 </section>
 
 </main>
