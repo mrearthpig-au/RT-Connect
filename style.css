@@ -69,3 +69,5 @@ footer { max-width: 860px; margin: 0 auto; padding: 24px 20px 48px; }
   th, td { padding: 8px 4px; overflow-wrap: normal; }
 }
 .unlock button { margin: 8px 8px 0 0; }
+
+[hidden] { display: none !important; }

@@ -9,6 +9,9 @@ const REPO = "";
 
 const APPS = { rtc: "RT Connect", lite: "RT Connect Lite", tdu: "Lite TDU" };
 
+// Apps kept off the website for now. Empty this list to show them again (and see HOW-TO-PUBLISH.md).
+const HIDDEN = ["lite"];
+
 // Shown only when the page is opened on your own computer, before it is published.
 const PREVIEW = [
   { tag_name: "rtc-332", name: "RT Connect build 332", published_at: "2026-12-26T00:00:00Z", body: "Preview. The real notes come from the GitHub release.\n\n- New phone screens\n- Four new parked animations", assets: [] },
@@ -269,7 +272,7 @@ function history(releases, fresh) {
 }
 
 function show(all) {
-  const releases = all.filter(r => !r.draft && appOf(r)).sort(newestFirst);
+  const releases = all.filter(r => !r.draft && appOf(r) && !HIDDEN.includes(appOf(r))).sort(newestFirst);
   const fresh = newSinceLastVisit(releases);
   announce(releases, fresh);
   for (const card of document.querySelectorAll(".card[data-app]")) {
