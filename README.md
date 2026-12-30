@@ -6,5 +6,5 @@ Apps that put navigation on the BMW R1300RT screen, for Android, with a smaller 
 - **Downloads and what's changed:** [Releases](../../releases)
 - **Problems and source code requests:** [Issues](../../issues)
 
-RT Connect and Lite TDU for Android are licensed under the GNU Affero General Public License, version 3.
+RT Connect is licensed under the GNU Affero General Public License, version 3. Lite TDU is not open source: all rights reserved.
 The "Source code" files that GitHub adds to each release hold this website only, not the apps.

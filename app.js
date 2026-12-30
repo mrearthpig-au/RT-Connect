@@ -231,7 +231,6 @@ function downloadCard(card, release, fresh) {
   box.append(heading);
   if (card.dataset.app === "tdu") {
     lockedDownload(box);
-    licenceLine(box, "licence.html");
     return;
   }
   const assets = release.assets || [];
