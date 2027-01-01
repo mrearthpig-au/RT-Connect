@@ -110,15 +110,16 @@
   <p class="small">The words on screen differ a little between phones. A phone with Android's <em>Advanced Protection</em> turned on won't install apps from outside the Play Store. Installing would mean turning that protection off, so weigh that up first.</p>
 
   <h3 id="install-rtc">RT Connect</h3>
-  <p>Prefer pictures? The <a href="RT-Connect-Guide.pdf">RT Connect guide (PDF, 17 pages)</a> covers installing, updating, the wheel, the bike's menu and Samsung's Auto Blocker.</p>
+  <p>Prefer pictures? The <a href="RT-Connect-Guide.pdf">RT Connect guide (PDF, 18 pages)</a> covers installing, updating, the wheel, the bike's menu and Samsung's Auto Blocker.</p>
   <ol>
-    <li>Open RT Connect. It walks you through setup: allow <em>Nearby devices</em> and location, then choose your motorcycle.</li>
+    <li>Open RT Connect, read the warning and tap <em>I understand</em>. Then it walks you through setup: allow <em>Nearby devices</em> and location, and choose your motorcycle.</li>
     <li><strong>Turn on Android Auto's developer mode</strong> (once). This is inside Android Auto's settings, not the phone's Developer options. Scroll to the bottom, tap <em>Version</em>, keep tapping the version number about 10 times, then tap OK.</li>
     <li><strong>Start the head unit server.</strong> In Android Auto's settings, tap the three dots at the top right, then <em>Start head unit server</em>. <span class="flag">Do this again after every phone restart.</span></li>
     <li>Turn the ignition on, go back to RT Connect and tap <em>Start</em>.</li>
     <li>On the bike, choose <em>Navigation</em>.</li>
     <li>Lock the phone before you ride. It runs cooler.</li>
   </ol>
+  <p><strong>Core view and Full view:</strong> Core view shows the map, next turn, road name, speed limit and calls. Full view adds music, Sport, other layouts and colours. New riders start in Core view. If you already had RT Connect, it asks you once. To change it later, tap <em>Change</em> beside <em>Display</em>, near the bottom of the first screen.</p>
   <p>Stuck? In the app, tap <em>Help</em> at the bottom. It finds the reason one step at a time.</p>
 
   <div hidden data-was="lite">
@@ -221,13 +222,13 @@
   <h3>Known problems</h3>
   <h4>RT Connect</h4>
   <ul>
-    <li>Build 335 has not been tried on a phone or a motorcycle yet. Try it parked first. Build 333, before it, had one parked test and no ride.</li>
+    <li>Builds 334, 335 and 336 have not been tried on a phone or a motorcycle yet. Try it parked first. Build 333, before them, had one parked test and no ride.</li>
     <li>The phone gets warm. The app eases off when the phone is hot and stops as a last resort. Keep the phone out of the sun. <em>Run as cool as possible</em> in Settings may help, but how much is not measured yet.</li>
     <li>Recording video on the same phone while the app runs has caused overheating and shutdowns.</li>
     <li>The head unit server has to be started again after every phone restart.</li>
-    <li>If the link to the bike drops during a ride, build 335 tries again up to three times. That is not proven yet. If it stays off, start it again or turn the ignition off and on.</li>
+    <li>If the link to the bike drops during a ride, RT Connect tries again up to three times. That is not proven yet. If it stays off, start it again or turn the ignition off and on.</li>
     <li><em>Messages</em> in the bike's menu is switched off for now, because it can show a blank panel. Android Auto's own message pop-ups stay.</li>
-    <li>Zooming with the wheel could fail in build 333, mainly with Waze. Build 335 does it another way, not proven yet.</li>
+    <li>Zooming with the wheel could fail in build 333, mainly with Waze. Since build 335 it works another way, not proven yet.</li>
     <li>Android Auto's music card can stay beside the full map.</li>
     <li><em>Petrol nearby</em> and <em>Go home</em> are not yet proven, especially with the phone locked. Petrol nearby is off until you turn it on.</li>
     <li>Some riders get Google Maps but not Waze, and one reports no Waze speed camera warnings.</li>
@@ -253,22 +254,28 @@
     <li>If you leave the route, the way back may still change as you ride.</li>
   </ul>
 
-  <h3>Report a problem</h3>
+  <h3 id="report">Report a safety problem</h3>
+  <p class="note"><strong>If anyone is hurt or in danger, call 000 first.</strong></p>
+  <p>Then email <a href="mailto:RTConnect.support@gmail.com">RTConnect.support@gmail.com</a>. Say which app and version, whether the motorcycle was parked or moving, and what its screen showed. In RT Connect, tap <em>Report a safety problem</em> on the first screen: it fills in the version for you. This address isn't watched all the time.</p>
+
+  <h3>Other problems</h3>
+  <p>Email <a href="mailto:RTConnect.support@gmail.com">RTConnect.support@gmail.com</a>, or use GitHub:</p>
   <p><a class="issue" data-title="Problem: " href="#help">Open a report</a> (needs a free GitHub account). Please say which app and version, which phone, and what you saw.</p>
   <ul>
     <li>RT Connect: <em>Session history</em>, in Help, can share what happened. Before build 335 it was in All settings, under Diagnostics &amp; Help.</li>
     <li hidden data-was="lite">Lite: Settings, <em>Share the log</em>.</li>
-    <li>Lite TDU: use <em>Email the log</em> or <em>Share the log</em> in the app and send it to the person who invited you, rather than posting it here.</li>
+    <li>Lite TDU: use <em>Email the log</em> or <em>Share the log</em> in the app and send it to <a href="mailto:RTConnect.support@gmail.com">RTConnect.support@gmail.com</a>, rather than posting it on GitHub.</li>
   </ul>
-  <p class="note">Reports are public. Read anything you attach, and leave out addresses and names.</p>
+  <p class="note">Reports on GitHub are public. Read anything you attach, and leave out addresses and names.</p>
 </section>
 
 <section id="safety">
   <h2>Before you ride</h2>
   <ul>
-    <li>These apps are experimental and have had no formal safety approval. You use them at your own risk.</li>
+    <li>These apps are experimental and have had no formal safety approval. They can be wrong, late, or stop without warning. You use them at your own risk.</li>
     <li>Set your destination and change settings only while parked.</li>
     <li>Speed limits, directions and bike readings can be wrong or missing. Trust the road signs and the motorcycle's own instruments.</li>
+    <li>If an app distracts you, stop using it. Something dangerous? <a href="#report">Report a safety problem</a>.</li>
     <li>Follow your local laws about using phones and navigation while riding.</li>
   </ul>
   <p class="small">BMW and R1300RT are trademarks of BMW. Android, Android Auto and Google Maps are trademarks of Google. Apple and iPhone are trademarks of Apple. Waze is a trademark of Waze Mobile. This project is not connected with any of them.</p>

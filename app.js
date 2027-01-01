@@ -186,8 +186,9 @@ async function lockedDownload(box) {
   if (iphone) add(iphone, "iPhone " + iphone.version);
   const status = make("p", "", "small");
   status.setAttribute("role", "status");
+  const warned = make("div");
   form.append(status);
-  holder.append(form);
+  holder.append(form, warned);
   if (iphone) {
     const help = make("p", "The iPhone file is loaded from a computer, not downloaded on the iPhone. ", "small");
     help.append(link("iPhone steps", "#install-iphone"));
@@ -199,23 +200,79 @@ async function lockedDownload(box) {
     event.preventDefault();
     const file = files.get(event.submitter) || android;
     for (const button of files.keys()) button.disabled = true;
+    warned.textContent = "";
     status.textContent = "Unlocking. This can take a few seconds.";
     try {
       const answer = await fetch("tdu/" + file.base + ".bin", { cache: "no-cache" });
       if (!answer.ok) throw new TypeError(answer.status);
       const app = await unlock(input.value, await answer.arrayBuffer());
       const type = file.base === "lite-tdu" ? "application/vnd.android.package-archive" : "application/octet-stream";
-      const save = link("Save the app", URL.createObjectURL(new Blob([app], { type })));
-      save.download = file.name;
-      status.textContent = "Unlocked. If the download did not start: ";
-      status.append(save);
-      save.click();
+      const address = URL.createObjectURL(new Blob([app], { type }));
+      // The password was right. The warning comes before the file is saved.
+      status.textContent = "Unlocked. Read the warning below.";
+      const box = warning(() => {
+        const save = link("Save the app", address, "button");
+        save.download = file.name;
+        return save;
+      });
+      warned.replaceChildren(box);
+      box.querySelector("h4").focus();
     } catch (error) {
       // A wrong password fails as an OperationError; anything else is the file not arriving.
       status.textContent = error.name === "OperationError" ? "That password is not right." : "The download failed. Check your connection and try again.";
     }
     for (const button of files.keys()) button.disabled = false;
   });
+}
+
+// The warning before every download. There is no link to the file until the box is ticked.
+const WARNING = [
+  "This is an experimental hobby app. It can be wrong, late, or stop working without warning.",
+  "Ride by the road, the road signs and your motorcycle's own instruments.",
+  "Don't rely on it for directions, speed limits or your safety.",
+  "Set it up and change settings only while parked.",
+  "If it distracts you, stop using it.",
+  "You are responsible for how you ride, and you use this app at your own risk."
+];
+
+function warning(ready) {
+  const box = make("div", "", "warning");
+  box.setAttribute("role", "group");
+  const heading = make("h4", "Read this before you download");
+  heading.tabIndex = -1;
+  const list = make("ul");
+  for (const line of WARNING) list.append(make("li", line));
+  const tick = make("input");
+  tick.type = "checkbox";
+  const label = make("label");
+  label.append(tick, " I have read this and I understand");
+  const place = make("div");
+  const update = () => {
+    place.textContent = "";
+    if (tick.checked) { place.append(ready()); return; }
+    const off = make("button", "Tick the box to download", "button off");
+    off.type = "button";
+    off.disabled = true;
+    place.append(off);
+  };
+  tick.addEventListener("change", update);
+  update();
+  box.append(heading, list, label, place);
+  return box;
+}
+
+// A download button that first opens the warning in its own place.
+function warnedDownload(words, ready) {
+  const holder = make("div");
+  const button = make("button", words, "button");
+  button.type = "button";
+  button.addEventListener("click", () => {
+    const box = warning(ready);
+    holder.replaceChildren(box);
+    box.querySelector("h4").focus();
+  });
+  holder.append(button);
+  return holder;
 }
 
 function downloadCard(card, release, fresh) {
@@ -236,7 +293,8 @@ function downloadCard(card, release, fresh) {
   const assets = release.assets || [];
   const apk = assets.find(a => a.name.toLowerCase().endsWith(".apk"));
   if (apk) {
-    box.append(link("Download (" + Math.round(apk.size / 1048576) + " MB)", apk.browser_download_url, "button"));
+    const words = "Download (" + Math.round(apk.size / 1048576) + " MB)";
+    box.append(warnedDownload(words, () => link(words, apk.browser_download_url, "button")));
     if (apk.digest) box.append(make("p", "File check (SHA-256): " + apk.digest.replace("sha256:", ""), "small"));
   } else {
     box.append(make("span", repo ? "File not added yet" : "Download appears once published", "button off"));
@@ -286,7 +344,7 @@ function unavailable() {
   for (const box of document.querySelectorAll(".latest")) {
     box.textContent = "";
     if (box.closest(".card").dataset.app === "tdu") lockedDownload(box);
-    else box.append(link("See all downloads on GitHub", releasesPage, "button"));
+    else box.append(warnedDownload("See all downloads on GitHub", () => link("See all downloads on GitHub", releasesPage, "button")));
   }
   const history = document.getElementById("history");
   history.textContent = "";

@@ -71,3 +71,12 @@ footer { max-width: 860px; margin: 0 auto; padding: 24px 20px 48px; }
 .unlock button { margin: 8px 8px 0 0; }
 
 [hidden] { display: none !important; }
+
+button.button { width: 100%; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+button.button.off { cursor: not-allowed; }
+.warning { border: 2px solid var(--amber); border-radius: 10px; padding: 12px 14px; margin: 8px 0; }
+.warning h4 { margin: 0 0 6px; color: var(--amber); }
+.warning h4:focus { outline: none; }
+.warning ul { margin: 0 0 10px; padding-left: 20px; }
+.warning label { display: block; padding: 10px 0; font-weight: 700; cursor: pointer; }
+.warning input { width: 22px; height: 22px; vertical-align: -4px; margin-right: 6px; }
