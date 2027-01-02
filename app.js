@@ -12,6 +12,9 @@ const APPS = { rtc: "RT Connect", lite: "RT Connect Lite", tdu: "Lite TDU" };
 // Apps kept off the website for now. Empty this list to show them again (and see HOW-TO-PUBLISH.md).
 const HIDDEN = ["lite"];
 
+// An iPhone version held back from the download box. Any other version shows as usual.
+const HELD_IPHONE = "0.12.0";
+
 // Shown only when the page is opened on your own computer, before it is published.
 const PREVIEW = [
   { tag_name: "rtc-332", name: "RT Connect build 332", published_at: "2026-12-26T00:00:00Z", body: "Preview. The real notes come from the GitHub release.\n\n- New phone screens\n- Four new parked animations", assets: [] },
@@ -167,7 +170,9 @@ async function lockedDownload(box) {
     holder.append(make("p", "The download is not ready yet.", "small"));
     return;
   }
-  const iphone = await lockedFile("tdu-riders");
+  let iphone = await lockedFile("tdu-riders");
+  const held = iphone !== null && iphone.version === HELD_IPHONE;
+  if (held) iphone = null;
   const form = make("form", "", "unlock");
   const input = make("input");
   input.type = "password";
@@ -194,6 +199,7 @@ async function lockedDownload(box) {
     help.append(link("iPhone steps", "#install-iphone"));
     holder.append(help);
   }
+  if (held) holder.append(make("p", "The iPhone app is being updated and will be back here soon.", "small"));
   for (const file of files.values()) holder.append(make("p", "File check (SHA-256), " + file.name + ": " + file.sha256, "small"));
 
   form.addEventListener("submit", async event => {
