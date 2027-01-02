@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Download</title>
+<style>body{font:18px/1.5 system-ui,sans-serif;max-width:30rem;margin:0 auto;padding:2rem 1rem}input,button,a.button{box-sizing:border-box;display:block;width:100%;font:inherit;padding:.9rem;border-radius:.6rem;margin:.6rem 0}input{border:1px solid #999}button,a.button{text-align:center;background:#0a4fa8;color:#fff;border:0;text-decoration:none;font-weight:700}[hidden]{display:none!important}</style>
+</head>
+<body>
+<h1>Download</h1>
+<form id="f">
+<label for="p">Page password</label>
+<input id="p" type="password" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button>Continue</button>
+<p id="m" role="alert"></p>
+</form>
+<div id="d" hidden>
+<a class="button" id="a" rel="noreferrer">Download the app</a>
+<ol>
+<li>Tap the button, then open the downloaded file.</li>
+<li>Extract it and enter the zip password you were sent.</li>
+<li>Tap <b>app.apk</b> and allow the install.</li>
+</ol>
+<p>For Android phones. If your file app won't ask for a password, install the free app ZArchiver and open the download with it.</p>
+</div>
+<script>
+const b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+f.onsubmit=async e=>{e.preventDefault();m.textContent='Checking…';
+try{const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(p.value.trim().toLowerCase()),'PBKDF2',false,['deriveKey']);
+const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b('UV8Qlmv7224DtiAV/CEsFg=='),iterations:600000},k,{name:'AES-GCM',length:256},false,['decrypt']);
+const u=await crypto.subtle.decrypt({name:'AES-GCM',iv:b('w2L5SDF7G2Pta4ce')},key,b('BKeGb39vtjwaZLLUchPS98HG+pE/bBezrl7c7m4e7s9/+vg8pGxG6MrCvv4pzEHws4u83jRX68BQE1kPcphlQBYX6lISy4D8roH0K0/12la5dff77yV9rMtEoJoSwJLmzsACG8vYf96Msdht7biuBwuSHOa7+a3XSmN7OQ=='));
+a.href=new TextDecoder().decode(u);f.hidden=true;d.hidden=false}
+catch{m.textContent='That password is not right.'}}
+</script>
+</body>
+</html>
